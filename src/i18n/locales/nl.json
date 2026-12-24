@@ -1,0 +1,263 @@
+{
+  "common": {
+    "save": "Opslaan",
+    "cancel": "Annuleren",
+    "close": "Sluiten",
+    "delete": "Verwijderen",
+    "reset": "Herstellen",
+    "settings": "Instellingen"
+  },
+  "settings": {
+    "language": {
+      "name": "Taal",
+      "desc": "Taal van de plugininterface en ingebouwde labels."
+    },
+    "recipeFolders": {
+      "name": "Receptmappen",
+      "desc": "Mappen in de vault waarin naar recepten wordt gezocht, één per regel. Laat leeg om de hele vault te doorzoeken."
+    },
+    "selectionProperty": {
+      "name": "Selectie-eigenschap",
+      "desc": "Frontmatter-eigenschap die aangeeft of een recept op de boodschappenlijst van deze week staat (boolean)."
+    },
+    "ingredientsHeading": {
+      "name": "Kopje ingrediënten",
+      "desc": "Kopje waaronder de ingrediëntenlijst van elk recept staat (hoofdletterongevoelig)."
+    },
+    "instructionsHeading": {
+      "name": "Kopje bereidingswijze",
+      "desc": "Kopje waaronder de genummerde bereidingsstappen van elk recept staan (hoofdletterongevoelig)."
+    },
+    "defaultGrouping": {
+      "name": "Standaardgroepering",
+      "desc": "Hoe artikelen worden gegroepeerd in de boodschappenlijst."
+    },
+    "checkedItems": {
+      "name": "Afgevinkte artikelen",
+      "desc": "Hoe afgevinkte artikelen worden weergegeven binnen elke sectie van de boodschappenlijst. Ook beschikbaar via de knop voor lijstopties op de boodschappenlijst."
+    },
+    "autoCollapseCompleted": {
+      "name": "Voltooide secties automatisch inklappen",
+      "desc": "Klap een sectie automatisch in zodra alle artikelen erin zijn afgevinkt."
+    },
+    "shoppingStateFile": {
+      "name": "Bestand voor boodschappenlijststatus",
+      "desc": "Vault-relatief JSON-bestand voor losse artikelen, vinkjes en ingeklapte secties. Het bestand staat in de vault en synchroniseert daardoor met je notities tussen apparaten."
+    },
+    "excludeInStock": {
+      "name": "Voorraad uitsluiten van boodschappenlijst",
+      "desc": "Laat boodschappenregels weg die overeenkomen met een voorraadartikel waarvan de aanwezige hoeveelheid groter is dan nul (alleen op basis van de naam). Zodra de hoeveelheid nul wordt, verschijnt het artikel weer op de lijst. Dit is een aanvulling op #IgnoreIngredient, waarmee je ingrediënten permanent per recept kunt overslaan."
+    },
+    "unitAliases": {
+      "name": "Eenheidsaliassen",
+      "desc": "Extra woorden voor eenheden, één per regel in de vorm 'woord: eenheid'. Het woord is de schrijfwijze in een recept; de eenheid is een eenheid die Mandoline kent, zoals tsp, tbsp, cup, g of ml. Veelgebruikte schrijfwijzen in andere talen worden al herkend."
+    },
+    "inventoryFolders": {
+      "name": "Voorraadmappen",
+      "desc": "Mappen in de vault waarin naar voorraadpagina's wordt gezocht, één per regel. Laat leeg om de hele vault te doorzoeken."
+    },
+    "inventoryTypeProperty": {
+      "name": "Eigenschap voor voorraadtype",
+      "desc": "De naam van de frontmatter-eigenschap waarmee een voorraadpagina wordt herkend (bijvoorbeeld `type`, `category` of `kind`)."
+    },
+    "inventoryTypeValue": {
+      "name": "Waarde voor voorraadtype",
+      "desc": "Een notitie wordt als voorraadpagina geopend wanneer de bovenstaande eigenschap overeenkomt met deze waarde (hoofdletterongevoelig)."
+    },
+    "autoOpenInventoryView": {
+      "name": "Voorraadweergave automatisch openen",
+      "desc": "Open notities waarvan de frontmatter voor het voorraadtype overeenkomt met de bovenstaande eigenschap en waarde automatisch in de voorraadweergave. Geldt alleen wanneer een notitie nieuw wordt geopend; bij het wisselen tussen tabbladen blijft de huidige weergave behouden."
+    },
+    "inventoryViewStateFile": {
+      "name": "Bestand voor voorraadweergavestatus",
+      "desc": "Vault-relatief JSON-bestand voor de groeperings-, filter- en zoomvoorkeuren van het voorraadtabblad. De artikelgegevens zelf staan in je voorraadnotities. Het bestand staat in de vault en synchroniseert daardoor tussen apparaten."
+    },
+    "autoOpenRecipeView": {
+      "name": "Receptweergave automatisch openen",
+      "desc": "Open notities waarvan het recepttype overeenkomt met de onderstaande eigenschap en waarde automatisch in de receptweergave. Geldt alleen wanneer een notitie nieuw wordt geopend; bij het wisselen tussen tabbladen blijft de huidige weergave behouden."
+    },
+    "recipeTypeProperty": {
+      "name": "Eigenschap voor recepttype",
+      "desc": "De naam van de frontmatter-eigenschap waarmee een receptnotitie wordt herkend (bijvoorbeeld `type`, `category` of `kind`)."
+    },
+    "recipeTypeValue": {
+      "name": "Waarde voor recepttype",
+      "desc": "Een notitie wordt in de receptweergave geopend wanneer de bovenstaande eigenschap overeenkomt met deze waarde (hoofdletterongevoelig). Wikilink-waarden zoals `[[Recipes]]` worden vergeleken met de naam van de gekoppelde notitie."
+    },
+    "suppressInlineRecipeImage": {
+      "name": "Dubbele afbeelding in de recepttekst verbergen",
+      "desc": "Wanneer er een afbeelding in de frontmatter is ingesteld, wordt de eerste overeenkomende afbeelding in de recepttekst verborgen."
+    },
+    "nutritionDisplay": {
+      "name": "Voedingswaarden weergeven",
+      "desc": "Toon voedingswaarden per portie of als totalen voor het hele recept. Standaard zijn frontmatter-waarden recepttotalen (gedeeld door het aantal porties). Stel `perServing: true` in een recept in wanneer de waarden al per portie gelden — deze instelling wordt gedeeld met Coach."
+    },
+    "trackLastMade": {
+      "name": "Laatste bereidingsdatum bijhouden",
+      "desc": "Schrijf de datum van vandaag naar de frontmatter wanneer een recept aan de boodschappenlijst wordt toegevoegd. Zo kun je zien wanneer je het voor het laatst hebt gemaakt."
+    },
+    "lastMadeProperty": {
+      "name": "Eigenschap voor laatste bereidingsdatum",
+      "desc": "De frontmatter-eigenschap waarin de datum van de laatste bereiding wordt opgeslagen."
+    },
+    "trackCookedCount": {
+      "name": "Aantal bereidingen bijhouden",
+      "desc": "Verhoog de waarde van `cookedCount` in de frontmatter van een recept wanneer het op een nieuwe dag aan de boodschappenlijst wordt toegevoegd. Wordt gebruikt voor het overzicht met kookstatistieken."
+    },
+    "groups": {
+      "inventory": "Voorraad",
+      "recipeView": "Receptweergave",
+      "recipeImport": "Recept importeren",
+      "recipeLibrary": "Receptenbibliotheek",
+      "mealPlanning": "Maaltijdplanning",
+      "diabeticMode": "Diabetesmodus",
+      "categories": "Categorieën"
+    },
+    "importFolder": {
+      "name": "Importmap",
+      "desc": "Standaardmap in de vault voor recepten die via een URL worden geïmporteerd. Laat leeg om de eerste bovenstaande receptmap te gebruiken."
+    },
+    "importTemplateNote": {
+      "name": "Importsjabloon",
+      "desc": "Optionele notitie in de vault die als sjabloon voor imports wordt gebruikt. Laat leeg om het ingebouwde Mandoline-sjabloon te gebruiken. Tokens: {tokens}."
+    },
+    "downloadImportedImages": {
+      "name": "Geïmporteerde afbeeldingen downloaden",
+      "desc": "Download bij het importeren van een recept via een URL de afbeelding naar de vault en gebruik de lokale kopie in plaats van de externe URL."
+    },
+    "imageSaveLocation": {
+      "name": "Locatie voor afbeeldingen",
+      "desc": "Map in de vault waarin gedownloade receptafbeeldingen worden opgeslagen. Laat leeg om de importmap te gebruiken."
+    },
+    "myAllergens": {
+      "name": "Mijn allergenen",
+      "desc": "Allergenen, gescheiden door komma’s, waarvoor je een waarschuwing wilt. Recepten met een overeenkomende `allergens`-vermelding in de frontmatter krijgen een rode waarschuwing."
+    },
+    "suggestionDayWindow": {
+      "name": "Uitsluitingsperiode voor suggesties",
+      "desc": "Recepten die binnen dit aantal dagen zijn bereid, worden uitgesloten van de maaltijdsuggesties. Stel in op 0 om niets uit te sluiten."
+    },
+    "suggestionCount": {
+      "name": "Aantal suggesties",
+      "desc": "Het aantal recepten dat de maaltijdsuggesties tegelijk toont."
+    },
+    "autoSyncMealPlan": {
+      "name": "Maaltijdplanning automatisch synchroniseren met boodschappenlijst",
+      "desc": "Als dit is ingeschakeld, voegt de maaltijdplanning tijdens het bewerken voortdurend de gekoppelde recepten toe aan de boodschappenlijst. Een recept dat meerdere keren voorkomt, telt ook meerdere keren mee. Standaard uitgeschakeld; gebruik anders de knop om recepten eenmalig toe te voegen. Het wissen van de lijst schakelt dit weer uit."
+    },
+    "mealPlanNote": {
+      "name": "Notitie voor maaltijdplanning",
+      "desc": "Pad in de vault van de notitie die de planner leest en bijwerkt. De planner maakt deze notitie aan als die nog niet bestaat."
+    },
+    "plannerMealSlots": {
+      "name": "Maaltijden in de planner",
+      "desc": "Kies welke maaltijden per dag worden weergegeven. Selecteer alleen avondeten voor een planning met uitsluitend diners, of schakel alle vier de opties in voor een volledige weekplanning."
+    },
+    "includeWeekendDays": {
+      "name": "Weekenddagen opnemen",
+      "desc": "Toon ook zaterdag en zondag in de planner. Standaard uitgeschakeld, zodat de planner alleen werkdagen bevat."
+    },
+    "autoFillStatusProperty": {
+      "name": "Frontmatter-eigenschap voor automatisch vullen",
+      "desc": "Optioneel frontmatter-veld dat wordt gebruikt om lege plekken in de planner automatisch te vullen. Recepten zonder deze eigenschap blijven geschikt. Lagere numerieke waarden krijgen meer gewicht."
+    },
+    "autoFillStatusValues": {
+      "name": "Statuswaarden voor automatisch vullen",
+      "desc": "Getallen, gescheiden door komma’s, die in aanmerking komen voor automatisch vullen (bijvoorbeeld 1, 2, 3, 4, 5). Lagere waarden krijgen meer gewicht. Recepten zonder status komen altijd in aanmerking. Alleen lege plekken worden gevuld; bestaande keuzes worden niet vervangen."
+    },
+    "autoFillMealProperty": {
+      "name": "Maaltijd-eigenschap voor automatisch vullen",
+      "desc": "Frontmatter-lijst die wordt vergeleken met elke maaltijd in de planner. Recepten zonder waarde zijn geschikt voor elke maaltijd. De aliassen hieronder kunnen tags zoals main koppelen aan lunch en diner."
+    },
+    "autoFillMealAliases": {
+      "name": "Maaltijdaliassen voor automatisch vullen",
+      "desc": "Optionele maaltijdtags, gescheiden door komma’s, die overeenkomen met de maaltijden in de planner. Laat leeg om de naam van de maaltijd te gebruiken (Snacks komt ook overeen met snack)."
+    },
+    "mealSlotMatches": {
+      "name": "{slot} komt overeen met",
+      "desc": "Tags waarmee een recept geschikt is voor {slot} (bijvoorbeeld main of {slotLower})."
+    },
+    "enableDiabeticMode": {
+      "name": "Diabetesmodus inschakelen",
+      "desc": "Toon waarschuwingen bij ingrediënten met een hoge glycemische index in de receptweergave. Als dit is uitgeschakeld, wordt geen diabetesgerelateerde interface getoond."
+    },
+    "highGiDictionary": {
+      "name": "Woordenlijst hoge glycemische index",
+      "desc": "Eén reguliere expressie per regel, zonder onderscheid tussen hoofdletters en kleine letters. Regels die beginnen met # zijn opmerkingen. Patronen worden vergeleken met ingrediëntnamen; overeenkomsten krijgen een pijl-omhoog in de receptweergave. Waarden voor de glycemische index verschillen per bron. Deze lijst is informatief en geen medisch advies."
+    },
+    "resetGiDictionary": {
+      "name": "Woordenlijst glycemische index herstellen",
+      "desc": "Herstel de meegeleverde lijst met veelgenoemde voedingsmiddelen met een hoge glycemische index."
+    },
+    "categorySource": {
+      "name": "Bron van categorieën",
+      "desc": "Bepaalt waar de categorie van elk artikel vandaan komt. Bij tagopties wordt de laatste tag op elke ingrediëntenregel als categorienaam gebruikt."
+    },
+    "activeShop": {
+      "name": "Actieve winkel",
+      "desc": "De winkel waarvan dit apparaat de schapvolgorde gebruikt. Andere apparaten kunnen een andere winkel kiezen. Een nieuwe naam begint als kopie van de winkel die je zojuist bewerkte."
+    },
+    "aisleLayoutFile": {
+      "name": "Bestand met schapindeling",
+      "desc": "Vault-relatief JSON-bestand voor gedeelde schapvolgordes en categorieaanpassingen per winkel. Het bestand staat in de vault en synchroniseert daardoor met je notities tussen apparaten."
+    },
+    "categoryOrder": {
+      "name": "Categorievolgorde",
+      "desc": "Gedeelde schapvolgorde voor de actieve winkel, één per regel. Noteer een subcategorie als ‘Hoofd / Sub’. Wordt opgeslagen in het bestand met de schapindeling. Onbekende categorieën verschijnen er alfabetisch achter."
+    },
+    "categoryOverrides": {
+      "name": "Categorieaanpassingen",
+      "desc": "Gedeelde regels voor de actieve winkel, één per regel als ‘zoekterm: categorie’. Zoektermen zijn kleineletterreeksen die in de ingrediëntnaam voorkomen. Wordt opgeslagen in het bestand met de schapindeling."
+    },
+    "localCategories": {
+      "name": "Lokale categorieën",
+      "desc": "Extra schappen die alleen op dit apparaat gelden, één per regel, eventueel als ‘Hoofd / Sub’. Worden na de gedeelde volgorde toegevoegd en niet opgenomen in het gesynchroniseerde bestand."
+    },
+    "localCategoryOverrides": {
+      "name": "Lokale categorieaanpassingen",
+      "desc": "Regels in de vorm ‘zoekterm: categorie’ die alleen op dit apparaat gelden voor de actieve winkel. Een lokale regel heeft voorrang op dezelfde regel in de gedeelde indeling."
+    },
+    "resetCategories": {
+      "name": "Categorieën herstellen",
+      "desc": "Herstel de gedeelde categorievolgorde van de actieve winkel naar de ingebouwde lijst. Lokale toevoegingen op dit apparaat blijven behouden."
+    },
+    "mealSlots": {
+      "breakfast": "Ontbijt",
+      "lunch": "Lunch",
+      "dinner": "Diner",
+      "snacks": "Snacks"
+    }
+  },
+  "options": {
+    "groupCategory": "Op categorie",
+    "groupRecipe": "Op recept",
+    "groupFlat": "Platte lijst",
+    "checkedInline": "Op dezelfde plek laten staan",
+    "checkedBottom": "Naar onderen verplaatsen",
+    "checkedHidden": "Afgevinkte verbergen",
+    "nutritionPerServing": "Per portie",
+    "nutritionTotal": "Totaal",
+    "categoryDictionary": "Ingebouwde woordenlijst",
+    "categoryTags": "Recepttags",
+    "categoryTagsThenDictionary": "Eerst recepttags, dan woordenlijst",
+    "reset": "Herstellen",
+    "keepOneMeal": "Laat minimaal één maaltijd ingeschakeld.",
+    "invalidPatterns": "ongeldig patroon / ongeldige patronen overgeslagen:",
+    "oneFolderPerLine": "Eén mappad per regel",
+    "propertyName": "Eigenschapsnaam",
+    "ingredients": "Ingrediënten",
+    "instructions": "Bereidingswijze",
+    "inventoryType": "Type",
+    "inventoryValue": "Voorraad",
+    "unitAliasExample": "Tl: tsp",
+    "recipeType": "Recept",
+    "allergenList": "Lijst, gescheiden door komma’s",
+    "matchCategory": "Zoekterm: categorie, één per regel",
+    "oneAislePerLine": "Eén schap per regel",
+    "typePlaceholder": "Type",
+    "inventoryPlaceholder": "Voorraad",
+    "recipePlaceholder": "Recept",
+    "commaSeparatedList": "Lijst, gescheiden door komma’s",
+    "invalidPatternCount": "{count} ongeldig patroon / ongeldige patronen overgeslagen:"
+  }
+}

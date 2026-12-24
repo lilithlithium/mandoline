@@ -1,0 +1,263 @@
+{
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "close": "Close",
+    "delete": "Delete",
+    "reset": "Reset",
+    "settings": "Settings"
+  },
+  "settings": {
+    "language": {
+      "name": "Language",
+      "desc": "Language used for the plugin interface and built-in labels."
+    },
+    "recipeFolders": {
+      "name": "Recipe folders",
+      "desc": "Vault-relative folder paths to scan for recipes, one per line. Leave blank to scan the entire vault."
+    },
+    "selectionProperty": {
+      "name": "Selection property",
+      "desc": "Frontmatter property that marks a recipe as part of this week's grocery list (boolean)."
+    },
+    "ingredientsHeading": {
+      "name": "Ingredients heading",
+      "desc": "Heading that introduces the bullet list of ingredients in each recipe (case-insensitive)."
+    },
+    "instructionsHeading": {
+      "name": "Instructions heading",
+      "desc": "Heading that introduces the numbered cooking steps in each recipe (case-insensitive)."
+    },
+    "defaultGrouping": {
+      "name": "Default grouping",
+      "desc": "How items are grouped in the grocery list view."
+    },
+    "checkedItems": {
+      "name": "Checked items",
+      "desc": "How checked-off items appear inside each grocery list section. Also available from the list-checks button on the grocery list."
+    },
+    "autoCollapseCompleted": {
+      "name": "Auto-collapse completed sections",
+      "desc": "Collapse a section automatically once every item in it is checked off."
+    },
+    "shoppingStateFile": {
+      "name": "Shopping state file",
+      "desc": "Vault-relative JSON file for one-off items, checks, and collapsed sections. Stored in the vault so it syncs across devices with your notes."
+    },
+    "excludeInStock": {
+      "name": "Exclude in-stock from grocery list",
+      "desc": "Omit grocery lines that match an inventory item with a have quantity above zero (name-only match). When the quantity drops to zero, the item comes back onto the list. Complements #IgnoreIngredient for permanent per-recipe skips."
+    },
+    "unitAliases": {
+      "name": "Unit aliases",
+      "desc": "Extra unit words, one per line as 'word: unit'. The word is what a recipe says. The unit is one Mandoline already knows, such as tsp, tbsp, cup, g, or ml. Common spellings in other languages are already recognized."
+    },
+    "inventoryFolders": {
+      "name": "Inventory folders",
+      "desc": "Vault-relative folder paths to scan for inventory pages, one per line. Leave blank to scan the entire vault."
+    },
+    "inventoryTypeProperty": {
+      "name": "Inventory type property",
+      "desc": "The frontmatter property name checked to identify an inventory page note (e.g. `type`, `category`, `kind`)."
+    },
+    "inventoryTypeValue": {
+      "name": "Inventory type value",
+      "desc": "A note opens as an inventory page when the property above matches this value (case-insensitive)."
+    },
+    "autoOpenInventoryView": {
+      "name": "Auto-open inventory page view",
+      "desc": "Open notes whose inventory-type frontmatter matches the property/value above in the inventory page view automatically. Only applies when a note is freshly opened — switching tabs keeps the current view."
+    },
+    "inventoryViewStateFile": {
+      "name": "Inventory view state file",
+      "desc": "Vault-relative JSON file for the inventory tab's grouping/filter/zoom preferences. Item data itself lives in your inventory page notes, not here. Stored in the vault so it syncs across devices."
+    },
+    "autoOpenRecipeView": {
+      "name": "Auto-open recipe view",
+      "desc": "Open notes whose recipe type matches the property and value below in the recipe view automatically. Only applies when a note is freshly opened — switching tabs keeps the current view."
+    },
+    "recipeTypeProperty": {
+      "name": "Recipe type property",
+      "desc": "The frontmatter property name checked to identify a recipe note (e.g. `type`, `category`, `kind`)."
+    },
+    "recipeTypeValue": {
+      "name": "Recipe type value",
+      "desc": "A note opens in the recipe view when the property above matches this value (case-insensitive). Wikilink values like `[[Recipes]]` are matched against their note name."
+    },
+    "suppressInlineRecipeImage": {
+      "name": "Suppress duplicate inline image",
+      "desc": "When image frontmatter is set, hide the first matching image embedded in the recipe body."
+    },
+    "nutritionDisplay": {
+      "name": "Nutrition display",
+      "desc": "Show nutrition values per serving or as recipe totals. By default frontmatter values are recipe totals (divide by servings). Set `perServing: true` on a recipe when values are already per serving — shared with Coach."
+    },
+    "trackLastMade": {
+      "name": "Track last made date",
+      "desc": "When a recipe is added to the grocery list, write today's date to its frontmatter so you can see the last time you cooked it."
+    },
+    "lastMadeProperty": {
+      "name": "Last made property",
+      "desc": "Frontmatter property used to store the last made date."
+    },
+    "trackCookedCount": {
+      "name": "Track cooked count",
+      "desc": "Increment the recipe's `cookedCount` frontmatter when it's added to the grocery list on a new day. Powers the cooking stats leaderboard."
+    },
+    "groups": {
+      "inventory": "Inventory",
+      "recipeView": "Recipe view",
+      "recipeImport": "Recipe import",
+      "recipeLibrary": "Recipe library",
+      "mealPlanning": "Meal planning",
+      "diabeticMode": "Diabetic mode",
+      "categories": "Categories"
+    },
+    "importFolder": {
+      "name": "Import folder",
+      "desc": "Default vault-relative folder for recipes imported from a URL. Leave blank to use the first recipe folder above."
+    },
+    "importTemplateNote": {
+      "name": "Import template note",
+      "desc": "Optional vault note used as the import template. Leave blank for the built-in Mandoline template. Tokens: {tokens}."
+    },
+    "downloadImportedImages": {
+      "name": "Download imported images",
+      "desc": "When importing a recipe from a URL, download its image into the vault and reference the local copy instead of the remote URL."
+    },
+    "imageSaveLocation": {
+      "name": "Image save location",
+      "desc": "Vault-relative folder for downloaded recipe images. Leave blank to use the import folder."
+    },
+    "myAllergens": {
+      "name": "My allergens",
+      "desc": "Comma-separated allergens to warn about. Recipes with a matching `allergens` frontmatter entry show a red warning."
+    },
+    "suggestionDayWindow": {
+      "name": "Suggestion day window",
+      "desc": "Recipes cooked within this many days are excluded from the meal recommender. Set to 0 to never exclude."
+    },
+    "suggestionCount": {
+      "name": "Suggestion count",
+      "desc": "How many recipes the meal recommender surfaces at once."
+    },
+    "autoSyncMealPlan": {
+      "name": "Auto-sync meal plan to the shopping list",
+      "desc": "When on, the meal-plan note continuously contributes its linked recipes to the grocery list as you edit the planner. A recipe listed multiple times is counted once per appearance. Off by default — use the add-to-grocery-list button in the planner for a one-time add instead. Clearing the list turns this back off."
+    },
+    "mealPlanNote": {
+      "name": "Meal plan note",
+      "desc": "Vault-relative path of the note the planner reads and writes. The planner creates it if it doesn't exist."
+    },
+    "plannerMealSlots": {
+      "name": "Planner meal slots",
+      "desc": "Choose which meals appear in each day. Select dinner only for a dinners-only plan, or enable all four for full weekly meal planning."
+    },
+    "includeWeekendDays": {
+      "name": "Include weekend days",
+      "desc": "Show weekend days in the planner. Off by default, so the planner covers weekdays only."
+    },
+    "autoFillStatusProperty": {
+      "name": "Auto-fill status property",
+      "desc": "Optional frontmatter field used when auto-filling empty planner slots. Recipes without this property are still eligible. When present, lower numeric values are weighted more heavily."
+    },
+    "autoFillStatusValues": {
+      "name": "Auto-fill status values",
+      "desc": "Comma-separated numbers eligible for auto-fill when a recipe has a status (e.g. 1, 2, 3, 4, 5). Lower values are weighted more heavily. Recipes with no status are always eligible. Only empty slots are filled; existing picks are never replaced."
+    },
+    "autoFillMealProperty": {
+      "name": "Auto-fill meal property",
+      "desc": "Frontmatter list matched against each planner slot. Recipes with no value are eligible for any slot. Optional per-slot aliases below can map tags like main to lunch and dinner."
+    },
+    "autoFillMealAliases": {
+      "name": "Auto-fill meal aliases",
+      "desc": "Optional comma-separated meal tags that match each planner slot. Leave blank to use the slot name (Snacks also matches snack)."
+    },
+    "mealSlotMatches": {
+      "name": "{slot} matches",
+      "desc": "Tags that make a recipe eligible for {slot} (e.g. main, {slotLower})."
+    },
+    "enableDiabeticMode": {
+      "name": "Enable diabetic mode",
+      "desc": "Show high glycemic index warnings on ingredients in the recipe view. When off, no diabetic-related UI appears."
+    },
+    "highGiDictionary": {
+      "name": "High glycemic index dictionary",
+      "desc": "One regex per line, case-insensitive. Lines starting with # are comments. Patterns are matched against ingredient names; matches earn an up-arrow badge in the recipe view. Glycemic index values vary by source - this list is informational, not medical advice."
+    },
+    "resetGiDictionary": {
+      "name": "Reset glycemic index dictionary",
+      "desc": "Restore the shipped list of widely-cited high glycemic index foods."
+    },
+    "categorySource": {
+      "name": "Category source",
+      "desc": "Where each item's category comes from. Tag modes use the trailing tag on each ingredient line as the category name."
+    },
+    "activeShop": {
+      "name": "Active shop",
+      "desc": "Which shop's aisle order this device uses. Other devices can pick a different shop. A new name starts as a copy of the shop you were just editing."
+    },
+    "aisleLayoutFile": {
+      "name": "Aisle layout file",
+      "desc": "Vault-relative JSON file for shared shop aisle orders and category overrides. Stored in the vault so it syncs across devices with your notes."
+    },
+    "categoryOrder": {
+      "name": "Category order",
+      "desc": "Shared aisle order for the active shop, one per line. Write a subcategory as 'Parent / Child'. Saved to the aisle layout file. Unknown categories appear after these, alphabetically."
+    },
+    "categoryOverrides": {
+      "name": "Category overrides",
+      "desc": "Shared rules for the active shop, one per line as 'match: category'. Matches are lowercase substrings of the ingredient name. Saved to the aisle layout file."
+    },
+    "localCategories": {
+      "name": "Local categories",
+      "desc": "Extra aisles for this device only, one per line, including 'Parent / Child'. Appended after the shared order and kept out of the synced layout file."
+    },
+    "localCategoryOverrides": {
+      "name": "Local category overrides",
+      "desc": "Device-only 'match: category' lines for the active shop. A local match wins over the same match in the shared layout."
+    },
+    "resetCategories": {
+      "name": "Reset categories",
+      "desc": "Restore the active shop's shared category order to the built-in list. Local additions on this device are kept."
+    },
+    "mealSlots": {
+      "breakfast": "Breakfast",
+      "lunch": "Lunch",
+      "dinner": "Dinner",
+      "snacks": "Snacks"
+    }
+  },
+  "options": {
+    "groupCategory": "By category",
+    "groupRecipe": "By recipe",
+    "groupFlat": "Flat list",
+    "checkedInline": "Keep in place",
+    "checkedBottom": "Move to bottom",
+    "checkedHidden": "Hide checked",
+    "nutritionPerServing": "Per serving",
+    "nutritionTotal": "Total",
+    "categoryDictionary": "Built-in dictionary",
+    "categoryTags": "Recipe tags",
+    "categoryTagsThenDictionary": "Recipe tags, then dictionary",
+    "reset": "Reset",
+    "keepOneMeal": "Keep at least one meal slot enabled.",
+    "invalidPatterns": "invalid pattern(s) (skipped):",
+    "oneFolderPerLine": "One folder path per line",
+    "propertyName": "Property name",
+    "ingredients": "Ingredients",
+    "instructions": "Instructions",
+    "inventoryType": "Type",
+    "inventoryValue": "Inventory",
+    "unitAliasExample": "Tl: tsp",
+    "recipeType": "Recipe",
+    "allergenList": "Comma-separated list",
+    "matchCategory": "Match: category, one per line",
+    "oneAislePerLine": "One aisle per line",
+    "typePlaceholder": "Type",
+    "inventoryPlaceholder": "Inventory",
+    "recipePlaceholder": "Recipe",
+    "commaSeparatedList": "Comma-separated list",
+    "invalidPatternCount": "{count} invalid pattern(s) (skipped):"
+  }
+}

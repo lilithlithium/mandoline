@@ -1,3 +1,4 @@
+import { createTranslator } from "../i18n";
 import {
 	Notice,
 	Plugin,
@@ -67,169 +68,176 @@ export class PantrySettingsTab extends PluginSettingTab {
 	) {
 		super(plugin.app, plugin);
 	}
-
+	private t(key: string): string {
+		return createTranslator(this.host.settings.language)(key);
+	}
+	
 	getSettingDefinitions(): SettingDefinitionItem[] {
 		return [
 			{
 				type: "group",
 				items: [
 					{
-						name: "Recipe folders",
-						desc: "Vault-relative folder paths to scan for recipes, one per line. Leave blank to scan the entire vault.",
+						name: this.t("settings.language.name"),
+						desc: this.t("settings.language.desc"),
+						render: (setting) => this.wireLanguage(setting),
+					},
+					{
+						name: this.t("settings.recipeFolders.name"),
+						desc: this.t("settings.recipeFolders.desc"),
 						render: (setting) => this.wireRecipeFolders(setting),
 					},
 					{
-						name: "Selection property",
-						desc: "Frontmatter property that marks a recipe as part of this week's grocery list (boolean).",
+						name: this.t("settings.selectionProperty.name"),
+						desc: this.t("settings.selectionProperty.desc"),
 						render: (setting) => this.wireSelectionProperty(setting),
 					},
 					{
-						name: "Ingredients heading",
-						desc: "Heading that introduces the bullet list of ingredients in each recipe (case-insensitive).",
+						name: this.t("settings.ingredientsHeading.name"),
+						desc: this.t("settings.ingredientsHeading.desc"),
 						render: (setting) => this.wireIngredientsHeading(setting),
 					},
 					{
-						name: "Instructions heading",
-						desc: "Heading that introduces the numbered cooking steps in each recipe (case-insensitive).",
+						name: this.t("settings.instructionsHeading.name"),
+						desc: this.t("settings.instructionsHeading.desc"),
 						render: (setting) => this.wireInstructionsHeading(setting),
 					},
 					{
-						name: "Default grouping",
-						desc: "How items are grouped in the grocery list view.",
+						name: this.t("settings.defaultGrouping.name"),
+						desc: this.t("settings.defaultGrouping.desc"),
 						render: (setting) => this.wireGrouping(setting),
 					},
 					{
-						name: "Checked items",
-						desc: "How checked-off items appear inside each grocery list section. Also available from the list-checks button on the grocery list.",
+						name: this.t("settings.checkedItems.name"),
+						desc: this.t("settings.checkedItems.desc"),
 						render: (setting) =>
 							this.wireCheckedItemDisplay(setting),
 					},
 					{
-						name: "Auto-collapse completed sections",
-						desc: "Collapse a section automatically once every item in it is checked off.",
+						name: this.t("settings.autoCollapseCompleted.name"),
+						desc: this.t("settings.autoCollapseCompleted.desc"),
 						render: (setting) =>
 							this.wireAutoCollapseCompleted(setting),
 					},
 					{
-						name: "Shopping state file",
-						desc: "Vault-relative JSON file for one-off items, checks, and collapsed sections. Stored in the vault so it syncs across devices with your notes.",
+						name: this.t("settings.shoppingStateFile.name"),
+						desc: this.t("settings.shoppingStateFile.desc"),
 						render: (setting) =>
 							this.wireShoppingStatePath(setting),
 					},
 					{
-						name: "Exclude in-stock from grocery list",
-						desc: "Omit grocery lines that match an inventory item with a have quantity above zero (name-only match). When the quantity drops to zero, the item comes back onto the list. Complements #IgnoreIngredient for permanent per-recipe skips.",
+						name: this.t("settings.excludeInStock.name"),
+						desc: this.t("settings.excludeInStock.desc"),
 						render: (setting) =>
 							this.wireExcludeInStockFromGrocery(setting),
 					},
 					{
-						name: "Unit aliases",
-						desc: "Extra unit words, one per line as 'word: unit'. The word is what a recipe says. The unit is one Pantry already knows, such as tsp, tbsp, cup, g, or ml. Common spellings in other languages are already recognized.",
+						name: this.t("settings.unitAliases.name"),
+						desc: this.t("settings.unitAliases.desc"),
 						render: (setting) => this.wireUnitAliases(setting),
 					},
 				],
 			},
 			{
 				type: "group",
-				heading: "Inventory",
+				heading: this.t("settings.groups.inventory"),
 				items: [
 					{
-						name: "Inventory folders",
-						desc: "Vault-relative folder paths to scan for inventory pages, one per line. Leave blank to scan the entire vault.",
+						name: this.t("settings.inventoryFolders.name"),
+						desc: this.t("settings.inventoryFolders.desc"),
 						render: (setting) => this.wireInventoryFolders(setting),
 					},
 					{
-						name: "Inventory type property",
-						desc: "The frontmatter property name checked to identify an inventory page note (e.g. `type`, `category`, `kind`).",
+						name: this.t("settings.inventoryTypeProperty.name"),
+						desc: this.t("settings.inventoryTypeProperty.desc"),
 						render: (setting) => this.wireInventoryTypeProperty(setting),
 					},
 					{
-						name: "Inventory type value",
-						desc: "A note opens as an inventory page when the property above matches this value (case-insensitive).",
+						name: this.t("settings.inventoryTypeValue.name"),
+						desc: this.t("settings.inventoryTypeValue.desc"),
 						render: (setting) => this.wireInventoryTypeValue(setting),
 					},
 					{
-						name: "Auto-open inventory page view",
-						desc: "Open notes whose inventory-type frontmatter matches the property/value above in the inventory page view automatically. Only applies when a note is freshly opened — switching tabs keeps the current view.",
+						name: this.t("settings.autoOpenInventoryView.name"),
+						desc: this.t("settings.autoOpenInventoryView.desc"),
 						render: (setting) => this.wireAutoOpenInventoryView(setting),
 					},
 					{
-						name: "Inventory view state file",
-						desc: "Vault-relative JSON file for the inventory tab's grouping/filter/zoom preferences. Item data itself lives in your inventory page notes, not here. Stored in the vault so it syncs across devices.",
-						render: (setting) =>
-							this.wireInventoryStatePath(setting),
+						name: this.t("settings.inventoryViewStateFile.name"),
+						desc: this.t("settings.inventoryViewStateFile.desc"),
+						render: (setting) => this.wireInventoryStatePath(setting),
 					},
 				],
 			},
 			{
 				type: "group",
-				heading: "Recipe view",
+				heading: this.t("settings.groups.recipeView"),
 				items: [
 					{
-						name: "Auto-open recipe view",
-						desc: "Open notes whose recipe type matches the property and value below in the recipe view automatically. Only applies when a note is freshly opened — switching tabs keeps the current view.",
+						name: this.t("settings.autoOpenRecipeView.name"),
+						desc: this.t("settings.autoOpenRecipeView.desc"),
 						render: (setting) => this.wireAutoOpenRecipeView(setting),
 					},
 					{
-						name: "Recipe type property",
-						desc: "The frontmatter property name checked to identify a recipe note (e.g. `type`, `category`, `kind`).",
+						name: this.t("settings.recipeTypeProperty.name"),
+						desc: this.t("settings.recipeTypeProperty.desc"),
 						render: (setting) => this.wireRecipeTypeProperty(setting),
 					},
 					{
-						name: "Recipe type value",
-						desc: "A note opens in the recipe view when the property above matches this value (case-insensitive). Wikilink values like `[[Recipes]]` are matched against their note name.",
+						name: this.t("settings.recipeTypeValue.name"),
+						desc: this.t("settings.recipeTypeValue.desc"),
 						render: (setting) => this.wireRecipeTypeValue(setting),
 					},
 					{
-						name: "Suppress duplicate inline image",
-						desc: "When image frontmatter is set, hide the first matching image embedded in the recipe body.",
+						name: this.t("settings.suppressInlineRecipeImage.name"),
+						desc: this.t("settings.suppressInlineRecipeImage.desc"),
 						render: (setting) =>
 							this.wireSuppressInlineRecipeImage(setting),
 					},
 					{
-						name: "Nutrition display",
-						desc: "Show nutrition values per serving or as recipe totals. By default frontmatter values are recipe totals (divide by servings). Set `perServing: true` on a recipe when values are already per serving — shared with Coach.",
+						name: this.t("settings.nutritionDisplay.name"),
+						desc: this.t("settings.nutritionDisplay.desc"),
 						render: (setting) => this.wireNutritionDisplay(setting),
 					},
 					{
-						name: "Track last made date",
-						desc: "When a recipe is added to the grocery list, write today's date to its frontmatter so you can see the last time you cooked it.",
+						name: this.t("settings.trackLastMade.name"),
+						desc: this.t("settings.trackLastMade.desc"),
 						render: (setting) => this.wireTrackLastMade(setting),
 					},
 					{
-						name: "Last made property",
-						desc: "Frontmatter property used to store the last made date.",
+						name: this.t("settings.lastMadeProperty.name"),
+						desc: this.t("settings.lastMadeProperty.desc"),
 						render: (setting) => this.wireLastMadeProperty(setting),
 					},
 					{
-						name: "Track cooked count",
-						desc: "Increment the recipe's `cookedCount` frontmatter when it's added to the grocery list on a new day. Powers the cooking stats leaderboard.",
+						name: this.t("settings.trackCookedCount.name"),
+						desc: this.t("settings.trackCookedCount.desc"),
 						render: (setting) => this.wireTrackCookedCount(setting),
 					},
 				],
 			},
 			{
 				type: "group",
-				heading: "Recipe import",
+				heading: this.t("settings.groups.recipeImport"),
 				items: [
 					{
-						name: "Import folder",
-						desc: "Default vault-relative folder for recipes imported from a URL. Leave blank to use the first recipe folder above.",
+						name: this.t("settings.importFolder.name"),
+						desc: this.t("settings.importFolder.desc"),
 						render: (setting) => this.wireImportFolder(setting),
 					},
 					{
-						name: "Import template note",
-						desc: `Optional vault note used as the import template. Leave blank for the built-in Pantry template. Tokens: ${RECIPE_TEMPLATE_TOKEN_HINT}.`,
+						name: this.t("settings.importTemplateNote.name"),
+						desc: this.t("settings.importTemplateNote.desc").replace("{tokens}", RECIPE_TEMPLATE_TOKEN_HINT),
 						render: (setting) => this.wireImportTemplatePath(setting),
 					},
 					{
-						name: "Download imported images",
-						desc: "When importing a recipe from a URL, download its image into the vault and reference the local copy instead of the remote URL.",
+						name: this.t("settings.downloadImportedImages.name"),
+						desc: this.t("settings.downloadImportedImages.desc"),
 						render: (setting) => this.wireDownloadImportedImages(setting),
 					},
 					{
-						name: "Image save location",
-						desc: "Vault-relative folder for downloaded recipe images. Leave blank to use the import folder.",
+						name: this.t("settings.imageSaveLocation.name"),
+						desc: this.t("settings.imageSaveLocation.desc"),
 						visible: () => this.host.settings.downloadImportedImages,
 						render: (setting) => this.wireImportImageFolder(setting),
 					},
@@ -237,80 +245,80 @@ export class PantrySettingsTab extends PluginSettingTab {
 			},
 			{
 				type: "group",
-				heading: "Recipe library",
+				heading: this.t("settings.groups.recipeLibrary"),
 				items: [
 					{
-						name: "My allergens",
-						desc: "Comma-separated allergens to warn about. Recipes with a matching `allergens` frontmatter entry show a red warning.",
+						name: this.t("settings.myAllergens.name"),
+						desc: this.t("settings.myAllergens.desc"),
 						render: (setting) => this.wireMyAllergens(setting),
 					},
 					{
-						name: "Suggestion day window",
-						desc: "Recipes cooked within this many days are excluded from the meal recommender. Set to 0 to never exclude.",
+						name: this.t("settings.suggestionDayWindow.name"),
+						desc: this.t("settings.suggestionDayWindow.desc"),
 						render: (setting) =>
 							this.wireSuggestionDayWindow(setting),
 					},
 					{
-						name: "Suggestion count",
-						desc: "How many recipes the meal recommender surfaces at once.",
+						name: this.t("settings.suggestionCount.name"),
+						desc: this.t("settings.suggestionCount.desc"),
 						render: (setting) => this.wireSuggestionCount(setting),
 					},
 				],
 			},
 			{
 				type: "group",
-				heading: "Meal planning",
+				heading: this.t("settings.groups.mealPlanning"),
 				items: [
 					{
-						name: "Auto-sync meal plan to the shopping list",
-						desc: "When on, the meal-plan note continuously contributes its linked recipes to the grocery list as you edit the planner. A recipe listed multiple times is counted once per appearance. Off by default — use the add-to-grocery-list button in the planner for a one-time add instead. Clearing the list turns this back off.",
+						name: this.t("settings.autoSyncMealPlan.name"),
+						desc: this.t("settings.autoSyncMealPlan.desc"),
 						render: (setting) => this.wireMealPlanEnabled(setting),
 					},
 					{
-						name: "Meal plan note",
-						desc: "Vault-relative path of the note the planner reads and writes. The planner creates it if it doesn't exist.",
+						name: this.t("settings.mealPlanNote.name"),
+						desc: this.t("settings.mealPlanNote.desc"),
 						render: (setting) => this.wireMealPlanNotePath(setting),
 					},
 					{
-						name: "Planner meal slots",
-						desc: "Choose which meals appear in each day. Select dinner only for a dinners-only plan, or enable all four for full weekly meal planning.",
+						name: this.t("settings.plannerMealSlots.name"),
+						desc: this.t("settings.plannerMealSlots.desc"),
 					},
 					...MEAL_PLAN_SLOTS.map((slot) => ({
-						name: slot,
+						name: this.t(`settings.mealSlots.${slot.toLowerCase()}`),
 						render: (setting: Setting) =>
 							this.wireMealPlanSlot(setting, slot),
 					})),
 					{
-						name: "Include weekend days",
-						desc: "Show weekend days in the planner. Off by default, so the planner covers weekdays only.",
+						name: this.t("settings.includeWeekendDays.name"),
+						desc: this.t("settings.includeWeekendDays.desc"),
 						render: (setting) =>
 							this.wireMealPlanIncludeWeekend(setting),
 					},
 					{
-						name: "Auto-fill status property",
-						desc: "Optional frontmatter field used when auto-filling empty planner slots. Recipes without this property are still eligible. When present, lower numeric values are weighted more heavily.",
+						name: this.t("settings.autoFillStatusProperty.name"),
+						desc: this.t("settings.autoFillStatusProperty.desc"),
 						render: (setting) =>
 							this.wireAutoFillStatusProperty(setting),
 					},
 					{
-						name: "Auto-fill status values",
-						desc: "Comma-separated numbers eligible for auto-fill when a recipe has a status (e.g. 1, 2, 3, 4, 5). Lower values are weighted more heavily. Recipes with no status are always eligible. Only empty slots are filled; existing picks are never replaced.",
+						name: this.t("settings.autoFillStatusValues.name"),
+						desc: this.t("settings.autoFillStatusValues.desc"),
 						render: (setting) =>
 							this.wireAutoFillStatusValues(setting),
 					},
 					{
-						name: "Auto-fill meal property",
-						desc: "Frontmatter list matched against each planner slot. Recipes with no value are eligible for any slot. Optional per-slot aliases below can map tags like main to lunch and dinner.",
+						name: this.t("settings.autoFillMealProperty.name"),
+						desc: this.t("settings.autoFillMealProperty.desc"),
 						render: (setting) =>
 							this.wireAutoFillMealProperty(setting),
 					},
 					{
-						name: "Auto-fill meal aliases",
-						desc: "Optional comma-separated meal tags that match each planner slot. Leave blank to use the slot name (Snacks also matches snack).",
+						name: this.t("settings.autoFillMealAliases.name"),
+						desc: this.t("settings.autoFillMealAliases.desc"),
 					},
 					...MEAL_PLAN_SLOTS.map((slot) => ({
-						name: `${slot} matches`,
-						desc: `Tags that make a recipe eligible for ${slot} (e.g. main, ${slot.toLowerCase()}).`,
+						name: this.t("settings.mealSlotMatches.name").replace("{slot}", this.t(`settings.mealSlots.${slot.toLowerCase()}`)),
+						desc: this.t("settings.mealSlotMatches.desc").replace("{slot}", this.t(`settings.mealSlots.${slot.toLowerCase()}`)).replace("{slotLower}", slot.toLowerCase()),
 						render: (setting: Setting) =>
 							this.wireAutoFillMealAlias(setting, slot),
 					})),
@@ -318,22 +326,22 @@ export class PantrySettingsTab extends PluginSettingTab {
 			},
 			{
 				type: "group",
-				heading: "Diabetic mode",
+				heading: this.t("settings.groups.diabeticMode"),
 				items: [
 					{
-						name: "Enable diabetic mode",
-						desc: "Show high glycemic index warnings on ingredients in the recipe view. When off, no diabetic-related UI appears.",
+						name: this.t("settings.enableDiabeticMode.name"),
+						desc: this.t("settings.enableDiabeticMode.desc"),
 						render: (setting) => this.wireDiabeticMode(setting),
 					},
 					{
-						name: "High glycemic index dictionary",
-						desc: "One regex per line, case-insensitive. Lines starting with # are comments. Patterns are matched against ingredient names; matches earn an up-arrow badge in the recipe view. Glycemic index values vary by source - this list is informational, not medical advice.",
+						name: this.t("settings.highGiDictionary.name"),
+						desc: this.t("settings.highGiDictionary.desc"),
 						visible: () => this.host.settings.diabeticMode,
 						render: (setting) => this.wireGiDictionary(setting),
 					},
 					{
-						name: "Reset glycemic index dictionary",
-						desc: "Restore the shipped list of widely-cited high glycemic index foods.",
+						name: this.t("settings.resetGiDictionary.name"),
+						desc: this.t("settings.resetGiDictionary.desc"),
 						visible: () => this.host.settings.diabeticMode,
 						render: (setting) => this.wireResetGiDictionary(setting),
 					},
@@ -341,46 +349,46 @@ export class PantrySettingsTab extends PluginSettingTab {
 			},
 			{
 				type: "group",
-				heading: "Categories",
+				heading: this.t("settings.groups.categories"),
 				items: [
 					{
-						name: "Category source",
-						desc: "Where each item's category comes from. Tag modes use the trailing tag on each ingredient line as the category name.",
+						name: this.t("settings.categorySource.name"),
+						desc: this.t("settings.categorySource.desc"),
 						render: (setting) => this.wireCategorySource(setting),
 					},
 					{
-						name: "Active shop",
-						desc: "Which shop's aisle order this device uses. Other devices can pick a different shop. A new name starts as a copy of the shop you were just editing.",
+						name: this.t("settings.activeShop.name"),
+						desc: this.t("settings.activeShop.desc"),
 						render: (setting) => this.wireActiveShop(setting),
 					},
 					{
-						name: "Aisle layout file",
-						desc: "Vault-relative JSON file for shared shop aisle orders and category overrides. Stored in the vault so it syncs across devices with your notes.",
+						name: this.t("settings.aisleLayoutFile.name"),
+						desc: this.t("settings.aisleLayoutFile.desc"),
 						render: (setting) => this.wireAisleLayoutPath(setting),
 					},
 					{
-						name: "Category order",
-						desc: "Shared aisle order for the active shop, one per line. Write a subcategory as 'Parent / Child'. Saved to the aisle layout file. Unknown categories appear after these, alphabetically.",
+						name: this.t("settings.categoryOrder.name"),
+						desc: this.t("settings.categoryOrder.desc"),
 						render: (setting) => this.wireCategoryOrder(setting),
 					},
 					{
-						name: "Category overrides",
-						desc: "Shared rules for the active shop, one per line as 'match: category'. Matches are lowercase substrings of the ingredient name. Saved to the aisle layout file.",
+						name: this.t("settings.categoryOverrides.name"),
+						desc: this.t("settings.categoryOverrides.desc"),
 						render: (setting) => this.wireCategoryOverrides(setting),
 					},
 					{
-						name: "Local categories",
-						desc: "Extra aisles for this device only, one per line, including 'Parent / Child'. Appended after the shared order and kept out of the synced layout file.",
+						name: this.t("settings.localCategories.name"),
+						desc: this.t("settings.localCategories.desc"),
 						render: (setting) => this.wireLocalCategories(setting),
 					},
 					{
-						name: "Local category overrides",
-						desc: "Device-only 'match: category' lines for the active shop. A local match wins over the same match in the shared layout.",
+						name: this.t("settings.localCategoryOverrides.name"),
+						desc: this.t("settings.localCategoryOverrides.desc"),
 						render: (setting) => this.wireLocalOverrides(setting),
 					},
 					{
-						name: "Reset categories",
-						desc: "Restore the active shop's shared category order to the built-in list. Local additions on this device are kept.",
+						name: this.t("settings.resetCategories.name"),
+						desc: this.t("settings.resetCategories.desc"),
 						render: (setting) => this.wireResetCategories(setting),
 					},
 				],
@@ -392,7 +400,22 @@ export class PantrySettingsTab extends PluginSettingTab {
 	private reloadSettings(): void {
 		this.update();
 	}
-
+	private wireLanguage(setting: Setting): void {
+		setting.addDropdown((dd) =>
+			dd
+				.addOptions({
+					en: "English",
+					nl: "Nederlands",
+				})
+				.setValue(this.host.settings.language)
+				.onChange(async (value) => {
+					this.host.settings.language =
+						value as PantrySettings["language"];
+					await this.host.saveSettings();
+					this.reloadSettings();
+				}),
+		);
+	}
 	private wireRecipeFolders(setting: Setting): void {
 		setting.addTextArea((ta) => configureFoldersTextarea(ta, this.host));
 	}
@@ -400,7 +423,7 @@ export class PantrySettingsTab extends PluginSettingTab {
 	private wireSelectionProperty(setting: Setting): void {
 		setting.addText((text) =>
 			text
-				.setPlaceholder("Property name")
+				.setPlaceholder(this.t("options.propertyName"))
 				.setValue(this.host.settings.selectionProperty)
 				.onChange(async (value) => {
 					this.host.settings.selectionProperty =
@@ -413,7 +436,7 @@ export class PantrySettingsTab extends PluginSettingTab {
 	private wireIngredientsHeading(setting: Setting): void {
 		setting.addText((text) =>
 			text
-				.setPlaceholder("Ingredients")
+				.setPlaceholder(this.t("options.ingredients"))
 				.setValue(this.host.settings.ingredientsHeading)
 				.onChange(async (value) => {
 					this.host.settings.ingredientsHeading =
@@ -426,7 +449,7 @@ export class PantrySettingsTab extends PluginSettingTab {
 	private wireInstructionsHeading(setting: Setting): void {
 		setting.addText((text) =>
 			text
-				.setPlaceholder("Instructions")
+				.setPlaceholder(this.t("options.instructions"))
 				.setValue(this.host.settings.instructionsHeading)
 				.onChange(async (value) => {
 					this.host.settings.instructionsHeading =
@@ -440,9 +463,9 @@ export class PantrySettingsTab extends PluginSettingTab {
 		setting.addDropdown((dd) =>
 			dd
 				.addOptions({
-					category: "By category",
-					recipe: "By recipe",
-					none: "Flat list",
+					category: this.t("options.groupCategory"),
+					recipe: this.t("options.groupRecipe"),
+					none: this.t("options.groupFlat"),
 				})
 				.setValue(this.host.settings.grouping)
 				.onChange(async (value) => {
@@ -458,9 +481,9 @@ export class PantrySettingsTab extends PluginSettingTab {
 		setting.addDropdown((dd) =>
 			dd
 				.addOptions({
-					inline: "Keep in place",
-					bottom: "Move to bottom",
-					hidden: "Hide checked",
+					inline: this.t("options.checkedInline"),
+					bottom: this.t("options.checkedBottom"),
+					hidden: this.t("options.checkedHidden"),
 				})
 				.setValue(this.host.settings.checkedItemDisplay)
 				.onChange(async (value) => {
@@ -518,7 +541,7 @@ export class PantrySettingsTab extends PluginSettingTab {
 
 	private wireInventoryFolders(setting: Setting): void {
 		setting.addTextArea((ta) => {
-			ta.setPlaceholder("One folder path per line");
+			ta.setPlaceholder(this.t("options.oneFolderPerLine"));
 			ta.setValue(this.host.settings.inventoryFolders.join("\n"));
 			ta.onChange(async (value) => {
 				this.host.settings.inventoryFolders = value
@@ -535,7 +558,7 @@ export class PantrySettingsTab extends PluginSettingTab {
 	private wireInventoryTypeProperty(setting: Setting): void {
 		setting.addText((text) =>
 			text
-				.setPlaceholder("Type")
+				.setPlaceholder(this.t("options.typePlaceholder"))
 				.setValue(this.host.settings.inventoryTypeProperty)
 				.onChange(async (value) => {
 					this.host.settings.inventoryTypeProperty = value.trim() || "type";
@@ -548,7 +571,7 @@ export class PantrySettingsTab extends PluginSettingTab {
 	private wireInventoryTypeValue(setting: Setting): void {
 		setting.addText((text) =>
 			text
-				.setPlaceholder("Inventory")
+				.setPlaceholder(this.t("options.inventoryPlaceholder"))
 				.setValue(this.host.settings.inventoryTypeValue)
 				.onChange(async (value) => {
 					this.host.settings.inventoryTypeValue = value.trim() || "inventory";
@@ -608,7 +631,7 @@ export class PantrySettingsTab extends PluginSettingTab {
 	private wireRecipeTypeProperty(setting: Setting): void {
 		setting.addText((text) =>
 			text
-				.setPlaceholder("Type")
+				.setPlaceholder(this.t("options.typePlaceholder"))
 				.setValue(this.host.settings.recipeTypeProperty)
 				.onChange(async (value) => {
 					this.host.settings.recipeTypeProperty =
@@ -621,7 +644,7 @@ export class PantrySettingsTab extends PluginSettingTab {
 	private wireRecipeTypeValue(setting: Setting): void {
 		setting.addText((text) =>
 			text
-				.setPlaceholder("Recipe")
+				.setPlaceholder(this.t("options.recipePlaceholder"))
 				.setValue(this.host.settings.recipeTypeValue)
 				.onChange(async (value) => {
 					this.host.settings.recipeTypeValue =
@@ -646,8 +669,8 @@ export class PantrySettingsTab extends PluginSettingTab {
 		setting.addDropdown((dd) =>
 			dd
 				.addOptions({
-					"per-serving": "Per serving",
-					total: "Total",
+					"per-serving": this.t("options.nutritionPerServing"),
+					total: this.t("options.nutritionTotal"),
 				})
 				.setValue(this.host.settings.nutritionDisplay)
 				.onChange(async (value) => {
@@ -672,7 +695,7 @@ export class PantrySettingsTab extends PluginSettingTab {
 	private wireLastMadeProperty(setting: Setting): void {
 		setting.addText((text) =>
 			text
-				.setPlaceholder("Property name")
+				.setPlaceholder(this.t("options.propertyName"))
 				.setValue(this.host.settings.lastMadeProperty)
 				.onChange(async (value) => {
 					this.host.settings.lastMadeProperty =
@@ -744,7 +767,7 @@ export class PantrySettingsTab extends PluginSettingTab {
 	private wireMyAllergens(setting: Setting): void {
 		setting.addText((text) =>
 			text
-				.setPlaceholder("Comma-separated list")
+				.setPlaceholder(this.t("options.commaSeparatedList"))
 				.setValue(this.host.settings.myAllergens.join(", "))
 				.onChange(async (value) => {
 					this.host.settings.myAllergens = value
@@ -830,7 +853,7 @@ export class PantrySettingsTab extends PluginSettingTab {
 					current.add(key);
 				} else {
 					if (current.size <= 1) {
-						new Notice("Keep at least one meal slot enabled.");
+						new Notice(this.t("options.keepOneMeal"));
 						toggle.setValue(true);
 						return;
 					}
@@ -860,7 +883,7 @@ export class PantrySettingsTab extends PluginSettingTab {
 	private wireAutoFillStatusProperty(setting: Setting): void {
 		setting.addText((text) =>
 			text
-				.setPlaceholder("Property name")
+				.setPlaceholder(this.t("options.propertyName"))
 				.setValue(this.host.settings.autoFillStatusProperty)
 				.onChange(async (value) => {
 					this.host.settings.autoFillStatusProperty =
@@ -893,7 +916,7 @@ export class PantrySettingsTab extends PluginSettingTab {
 	private wireAutoFillMealProperty(setting: Setting): void {
 		setting.addText((text) =>
 			text
-				.setPlaceholder("Property name")
+				.setPlaceholder(this.t("options.propertyName"))
 				.setValue(this.host.settings.autoFillMealProperty)
 				.onChange(async (value) => {
 					this.host.settings.autoFillMealProperty =
@@ -948,19 +971,20 @@ export class PantrySettingsTab extends PluginSettingTab {
 			ta.onChange(async (value) => {
 				this.host.settings.giDictionary = value;
 				await this.host.saveSettings();
-				renderErrors(errorEl, validateGiDictionary(value));
+				renderErrors(errorEl, validateGiDictionary(value), this.host.settings.language);
 			});
 		});
 
 		renderErrors(
 			errorEl,
 			validateGiDictionary(this.host.settings.giDictionary),
+			this.host.settings.language,
 		);
 	}
 
 	private wireResetGiDictionary(setting: Setting): void {
 		setting.addButton((btn) =>
-			btn.setButtonText("Reset").onClick(async () => {
+			btn.setButtonText(this.t("options.reset")).onClick(async () => {
 				this.host.settings.giDictionary = DEFAULT_GI_DICTIONARY;
 				await this.host.saveSettings();
 				this.reloadSettings();
@@ -972,9 +996,9 @@ export class PantrySettingsTab extends PluginSettingTab {
 		setting.addDropdown((dd) =>
 			dd
 				.addOptions({
-					dictionary: "Built-in dictionary",
-					tag: "Recipe tags",
-					"tag-then-dictionary": "Recipe tags, then dictionary",
+					dictionary: this.t("options.categoryDictionary"),
+					tag: this.t("options.categoryTags"),
+					"tag-then-dictionary": this.t("options.categoryTagsThenDictionary"),
 				})
 				.setValue(this.host.settings.categorySource)
 				.onChange(async (value) => {
@@ -1041,7 +1065,7 @@ export class PantrySettingsTab extends PluginSettingTab {
 
 	private wireCategoryOverrides(setting: Setting): void {
 		setting.addTextArea((ta) => {
-			ta.setPlaceholder("Match: category, one per line");
+			ta.setPlaceholder(this.t("options.matchCategory"));
 			ta.setValue(formatOverrideLines(this.sharedShopOverrides()));
 			ta.onChange(async (value) => {
 				await this.host.setSharedOverrides(parseOverrideLines(value));
@@ -1052,7 +1076,7 @@ export class PantrySettingsTab extends PluginSettingTab {
 
 	private wireLocalCategories(setting: Setting): void {
 		setting.addTextArea((ta) => {
-			ta.setPlaceholder("One aisle per line");
+			ta.setPlaceholder(this.t("options.oneAislePerLine"));
 			const local = this.host.settings.aisleLocal.shops[this.host.settings.activeShop];
 			ta.setValue(formatCategoryLines(local?.categories ?? []));
 			ta.onChange(async (value) => {
@@ -1064,7 +1088,7 @@ export class PantrySettingsTab extends PluginSettingTab {
 
 	private wireLocalOverrides(setting: Setting): void {
 		setting.addTextArea((ta) => {
-			ta.setPlaceholder("Match: category, one per line");
+			ta.setPlaceholder(this.t("options.matchCategory"));
 			const local = this.host.settings.aisleLocal.shops[this.host.settings.activeShop];
 			ta.setValue(formatOverrideLines(local?.overrides ?? []));
 			ta.onChange(async (value) => {
@@ -1076,7 +1100,7 @@ export class PantrySettingsTab extends PluginSettingTab {
 
 	private wireResetCategories(setting: Setting): void {
 		setting.addButton((btn) =>
-			btn.setButtonText("Reset").onClick(async () => {
+			btn.setButtonText(this.t("options.reset")).onClick(async () => {
 				await this.host.resetSharedCategories();
 				this.reloadSettings();
 			}),
@@ -1112,12 +1136,16 @@ function parseOverrideLines(value: string): CategoryOverride[] {
 		.filter((override): override is CategoryOverride => override !== null);
 }
 
-function renderErrors(container: HTMLElement, errors: readonly string[]): void {
+function renderErrors(
+	container: HTMLElement,
+	errors: readonly string[],
+	language: PantrySettings["language"],
+): void {
 	container.empty();
 	if (errors.length === 0) return;
 	container.createDiv({
 		cls: "pantry-settings-gi-errors-title",
-		text: `${errors.length} invalid pattern${errors.length === 1 ? "" : "s"} (skipped):`,
+		text: createTranslator(language)("options.invalidPatternCount").replace("{count}", String(errors.length)),
 	});
 	const list = container.createEl("ul", {
 		cls: "pantry-settings-gi-errors-list",
@@ -1131,7 +1159,7 @@ function configureFoldersTextarea(
 	ta: TextAreaComponent,
 	host: SettingsHost,
 ): void {
-	ta.setPlaceholder("One folder path per line");
+	ta.setPlaceholder(createTranslator(host.settings.language)("options.oneFolderPerLine"));
 	ta.setValue(host.settings.recipeFolders.join("\n"));
 	ta.onChange(async (value) => {
 		host.settings.recipeFolders = value

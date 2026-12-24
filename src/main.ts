@@ -1229,6 +1229,10 @@ function mergeSettings(raw: Partial<PantrySettings> | null): PantrySettings {
 	const merged: PantrySettings = {
 		...base,
 		...raw,
+		language:
+ 			 raw.language === "nl" || raw.language === "en"
+    		? raw.language
+    		: base.language,
 		grouping:
 			raw.grouping === "category" ||
 			raw.grouping === "recipe" ||

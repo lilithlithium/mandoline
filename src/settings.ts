@@ -41,6 +41,8 @@ export interface AisleLocalState {
 }
 
 export interface PantrySettings {
+	/** Language used for the plugin interface and built-in labels. */
+	language: "en" | "nl";
 	/** Folder paths (vault-relative) to scan for recipes. Empty array = entire vault. */
 	recipeFolders: string[];
 	/** Folder paths (vault-relative) to scan for inventory pages. Empty array = entire vault. */
@@ -366,6 +368,7 @@ export function activeMealDays(settings: PantrySettings): string[] {
 }
 
 export const DEFAULT_SETTINGS: PantrySettings = {
+	language: "en",
 	recipeFolders: [],
 	inventoryFolders: [],
 	inventoryTypeProperty: "type",
