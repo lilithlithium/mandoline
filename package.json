@@ -31,5 +31,8 @@
 	},
 	"overrides": {
 		"moment": "2.31.0"
+	},
+	"allowScripts": {
+		"esbuild@0.25.5": true
 	}
 }
