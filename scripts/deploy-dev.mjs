@@ -2,18 +2,19 @@ import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync } from
 import { homedir } from "node:os";
 import path from "node:path";
 import process from "node:process";
+import { fileURLToPath } from "node:url";
 
-/** Separate plugin id so this coexists with the real "pantry" install in the same vault. */
-const DEV_PLUGIN_ID = "pantry-dev";
+/** Separate plugin id so this coexists with the real "mandoline" install in the same vault. */
+const DEV_PLUGIN_ID = "mandoline-dev";
 
 /** Gitignored, per-contributor file holding the test vault path (one line). */
 const LOCAL_VAULT_FILE = ".dev-vault";
 
 let warnedUnconfigured = false;
 
-/** Test vault from `PANTRY_DEV_VAULT`, else `.dev-vault`; null when neither is set. */
+/** Test vault from `MANDOLINE_DEV_VAULT`, else `.dev-vault`; null when neither is set. */
 function resolveTestVault() {
-	let raw = process.env.PANTRY_DEV_VAULT?.trim();
+    let raw = process.env.MANDOLINE_DEV_VAULT?.trim();
 	if (!raw && existsSync(LOCAL_VAULT_FILE)) {
 		raw = readFileSync(LOCAL_VAULT_FILE, "utf8").split(/\r?\n/)[0]?.trim();
 	}
@@ -27,8 +28,7 @@ export function deployToTestVault() {
 	if (!vault) {
 		if (!warnedUnconfigured) {
 			console.log(
-				`[deploy] skipped: set PANTRY_DEV_VAULT or create ${LOCAL_VAULT_FILE} with your test vault path to auto-deploy.`,
-			);
+`[deploy] skipped: set MANDOLINE_DEV_VAULT or create ${LOCAL_VAULT_FILE} with your test vault path to auto-deploy.`,			);
 			warnedUnconfigured = true;
 		}
 		return;
@@ -58,6 +58,6 @@ export function deployToTestVault() {
 }
 
 // Allow `node scripts/deploy-dev.mjs` to run this standalone (used by the "deploy" npm script).
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
 	deployToTestVault();
 }

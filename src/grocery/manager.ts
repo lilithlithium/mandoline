@@ -22,10 +22,7 @@ import {
 	RecipeIngredient,
 } from "../types";
 import { buildGroceryList, groupForDisplay } from "./aggregator";
-import {
-	buildInStockNameSet,
-	excludeInStockFromGrocery,
-} from "../utils/inventory-stock";
+import { excludeInStockFromGrocery } from "../utils/inventory-stock";
 
 export interface SaveSink {
 	readonly settings: PantrySettings;
@@ -510,8 +507,11 @@ export class GroceryListManager extends Events {
 			checkedKeys: this.sink.settings.state.checkedKeys,
 		});
 		if (this.sink.settings.excludeInStockFromGrocery) {
-			const inStock = buildInStockNameSet(this.sink.getInventoryItems());
-			this.items = excludeInStockFromGrocery(built, inStock);
+				this.items = excludeInStockFromGrocery(
+				built,
+				this.sink.getInventoryItems(),
+				this.sink.settings.unitAliases,
+			);
 		} else {
 			this.items = built;
 		}

@@ -1,9 +1,9 @@
 {
-	"id": "pantry",
-	"name": "Pantry",
+	"id": "mandoline",
+	"name": "Mandoline",
 	"version": "1.4.4",
 	"minAppVersion": "1.13.0",
-	"description": "Manage your recipes and generate grocery lists.",
+	"description": "Manage recipes, plan meals, track inventory and create grocery lists.",
 	"author": "TheEkrizdis",
 	"fundingUrl": {
 		"ko-fi": "https://ko-fi.com/ekrizdis",

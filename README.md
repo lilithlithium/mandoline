@@ -1,4 +1,4 @@
-# Pantry
+# Mandoline
 
 An [Obsidian](https://obsidian.md) plugin that turns recipe notes into a consolidated, category-grouped grocery list you can check off while shopping — and renders those recipe notes as interactive cards while you cook.
 
@@ -6,11 +6,11 @@ An [Obsidian](https://obsidian.md) plugin that turns recipe notes into a consoli
 
 Grouped grocery list with recipe links, checkboxes, and category sections:
 
-![Pantry grocery list view in Obsidian](assets/shoppinglist.png)
+![Mandoline grocery list view in Obsidian](assets/shoppinglist.png)
 
 Recipe view with hero image, scaled ingredients, instructions, and portion multiplier:
 
-![Pantry recipe view in Obsidian](assets/recipemode.png)
+![Mandoline recipe view in Obsidian](assets/recipemode.png)
 
 ## Features
 
@@ -29,8 +29,8 @@ Recipe view with hero image, scaled ingredients, instructions, and portion multi
 - **Kids approved.** Thumbs-up / thumbs-down buttons in the recipe view write `kidsApproved: true` or `kidsApproved: false` to frontmatter (click again to clear). Handy for filtering kid-friendly meals in Bases or your own workflows.
 - **Last-made tracking & cook counts.** Optionally stamp today's date into `lastMade` and increment `cookedCount` whenever you add a recipe to the grocery list — powering the cooking-stats leaderboard.
 - **Weekly meal planner.** Plan the meals you actually cook — enable only dinner, or breakfast through snacks — in a grid view backed by a plain-Markdown note of recipe links. Drag recipes between days and meal slots to reschedule. Push the whole plan to the grocery list with one **Add to grocery list** button (or enable continuous auto-sync), import any existing meal-plan note full of links you already maintain, and **auto-fill empty slots** from optional recipe `status` and `meal` frontmatter (with per-slot meal aliases).
-- **Import from URL.** Paste a recipe page address and Pantry extracts structured data (schema.org JSON-LD) into a normalized recipe note with the full Pantry frontmatter shape, then opens it in the recipe view.
-- **Import from text.** Paste recipe text copied from a website, email, or PDF and Pantry parses it into the same normalized note — ideal for pages with many recipes, paywalled sites, or anything without structured data.
+- **Import from URL.** Paste a recipe page address and Mandoline extracts structured data (schema.org JSON-LD) into a normalized recipe note with the full Mandoline frontmatter shape, then opens it in the recipe view.
+- **Import from text.** Paste recipe text copied from a website, email, or PDF and Mandoline parses it into the same normalized note — ideal for pages with many recipes, paywalled sites, or anything without structured data.
 - **Meal recommender.** "Suggest a meal" surfaces recipes you haven't cooked recently, with optional filters for favorites and allergens.
 - **Cooking stats leaderboard.** "Show cooking stats" ranks every recipe by how often you've cooked it.
 - **Export & share.** Export the grocery list from a modal and copy it yourself, or append it to any note as plain text, a Markdown checklist, or grouped by category.
@@ -40,7 +40,7 @@ Recipe view with hero image, scaled ingredients, instructions, and portion multi
 ## Quick start
 
 1. Build and load the plugin (see [Development](#development)).
-2. Open **Settings → Community plugins → Pantry** and configure:
+2. Open **Settings → Community plugins → Mandoline** and configure:
    - **Recipe folders** — vault folders to scan (leave blank to scan everything).
    - **Selection property** — the frontmatter field that marks a recipe for the week (default: `groceryList`).
    - **Ingredients heading** — the heading that introduces each recipe's ingredient list (default: `Ingredients`).
@@ -87,7 +87,7 @@ The tag is matched case-insensitively; `#ignoreingredient`, `#ignore-ingredient`
 
 ## Recipe view
 
-Pantry ships a custom view for recipe notes. To opt a note in, add `type: recipe` to its frontmatter. Both the property name and the value it's matched against are configurable in **Settings → Recipe view** (set **Recipe type property** to `category`, `kind`, etc. if you don't use `type`). Matching is case-insensitive, and wikilink values such as `type: [[Recipes]]` are matched against the linked note's name — so the property picker's linked values work too. When auto-open is on (the default), freshly opening such a note switches the leaf into the recipe view automatically. Switching to another tab and back keeps whatever view that tab was already in (Markdown stays Markdown). Closing the note and opening it again runs auto-open once more. If frontmatter is not ready the instant the file opens, Pantry retries once Obsidian finishes parsing YAML. After that, Pantry briefly re-asserts the recipe view so Obsidian's own Markdown leaf update cannot overwrite it on warm opens. You can always switch with the **Edit as Markdown** button in the view's action bar, the **Recipe mode** entry in the pane's three-dot menu, or the **Open as Markdown** / **Open as recipe** commands.
+Mandoline ships a custom view for recipe notes. To opt a note in, add `type: recipe` to its frontmatter. Both the property name and the value it's matched against are configurable in **Settings → Recipe view** (set **Recipe type property** to `category`, `kind`, etc. if you don't use `type`). Matching is case-insensitive, and wikilink values such as `type: [[Recipes]]` are matched against the linked note's name — so the property picker's linked values work too. When auto-open is on (the default), freshly opening such a note switches the leaf into the recipe view automatically. Switching to another tab and back keeps whatever view that tab was already in (Markdown stays Markdown). Closing the note and opening it again runs auto-open once more. If frontmatter is not ready the instant the file opens, Mandoline retries once Obsidian finishes parsing YAML. After that, Mandoline briefly re-asserts the recipe view so Obsidian's own Markdown leaf update cannot overwrite it on warm opens. You can always switch with the **Edit as Markdown** button in the view's action bar, the **Recipe mode** entry in the pane's three-dot menu, or the **Open as Markdown** / **Open as recipe** commands.
 
 The view shows a meta banner with the multiplier, servings, and nutrition; a hero image card; a tabular ingredients list with safe-cooking-temperature badges next to detected meats; and a numbered instructions card. Trailing parentheticals on ingredient lines (e.g. `(softened)`) appear in italic after the ingredient name. The meta banner also includes a favorite star, **kids approved** thumbs-up / thumbs-down controls, and the add-to-grocery-list toggle. Tap an ingredient or step to strike it through while you cook (session-only — resets when you leave the recipe).
 
@@ -103,7 +103,7 @@ Frontmatter properties the view reads and writes:
 | `multiplier` | number | Portion multiplier (default `1`, minimum `0.5`). Scales the displayed ingredient quantities, the grocery list contribution, and the displayed servings count. **Does not** change per-serving nutrition. |
 | `servings` | number | Optional. Used to compute per-serving nutrition when values are recipe totals. |
 | `calories`, `protein`, `fat`, `carbs`, `fiber` | number | Nutrition for the recipe **as written** (multiplier `1`). Accepts `fibre` as an alias for fiber. By default these are **recipe totals**; per-serving display divides by `servings`. |
-| `perServing` / `per-serving` | boolean | When `true`, the nutrition numbers above are already **per serving** (shared with Coach). Pantry shows them as-is in per-serving mode and multiplies by `servings` for totals; Coach skips dividing when logging one serving. |
+| `perServing` / `per-serving` | boolean | When `true`, the nutrition numbers above are already **per serving** (shared with Coach). Mandoline shows them as-is in per-serving mode and multiplies by `servings` for totals; Coach skips dividing when logging one serving. |
 | `diet` | array of strings | Diet tags shown as badges (e.g. `["vegan", "gluten-free"]`). Free-form. |
 | `allergens` | array of strings | Allergens this recipe contains (e.g. `["nuts", "dairy"]`). Compared case-insensitively against your allergen list in settings. |
 | `prepTime`, `cookTime`, `totalTime` | number | Minutes. `totalTime` is computed from `prepTime + cookTime` when not provided. |
@@ -149,7 +149,7 @@ With `multiplier: 1.5`, the recipe view shows `1.5 lb spaghetti` and the grocery
 
 ## Import from URL
 
-Run **Import recipe from URL** from the command palette, paste a recipe page address, and choose a target folder (defaults to your first **Recipe folders** entry). Pantry fetches the page, reads schema.org JSON-LD `Recipe` data when present, and writes a note using the canonical Pantry recipe shape:
+Run **Import recipe from URL** from the command palette, paste a recipe page address, and choose a target folder (defaults to your first **Recipe folders** entry). Mandoline fetches the page, reads schema.org JSON-LD `Recipe` data when present, and writes a note using the canonical Mandoline recipe shape:
 
 - Frontmatter always includes your configured recipe-type property, selection property, multiplier, servings, nutrition, diet/allergen arrays, times, favorite/last-made/cooked-count fields, and `source`.
 - The body uses your configured **Ingredients** and **Instructions** headings with bullet ingredients and numbered steps.
@@ -160,20 +160,20 @@ Sites that embed structured recipe data (most major recipe blogs and publishers)
 
 ## Import from text
 
-Run **Import recipe from text** from the command palette to paste raw recipe text — handy for emailed recipes, pages that block automated fetching, or sites listing many recipes where you only want one. Set an optional title and target folder, paste the recipe, and Pantry writes a note using the same normalized shape as the URL importer.
+Run **Import recipe from text** from the command palette to paste raw recipe text — handy for emailed recipes, pages that block automated fetching, or sites listing many recipes where you only want one. Set an optional title and target folder, paste the recipe, and Mandoline writes a note using the same normalized shape as the URL importer.
 
 Parsing works in two passes:
 
-- **Headings first.** If the text contains `Ingredients` and `Instructions`/`Directions`/`Method`/`Steps`/`Preparation` style headings, Pantry reads the lines beneath each, stripping bullets and numbering.
+- **Headings first.** If the text contains `Ingredients` and `Instructions`/`Directions`/`Method`/`Steps`/`Preparation` style headings, Mandoline reads the lines beneath each, stripping bullets and numbering.
 - **Heuristic fallback.** Without headings, lines that start with a quantity (`2 cups…`, `½ tsp…`, `1 lb…`) or short bare items are treated as ingredients, and longer sentences become steps.
 
-Pantry also picks up `Serves`/`Yield`, and `Prep`/`Cook`/`Total time` lines when present. Everything happens locally — no network request is made.
+Mandoline also picks up `Serves`/`Yield`, and `Prep`/`Cook`/`Total time` lines when present. Everything happens locally — no network request is made.
 
 ## Recipe library
 
-Want recipes that already work with Pantry out of the box? My personal, growing collection lives in a companion repository:
+Want recipes that already work with Mandoline out of the box? My personal, growing collection lives in a companion repository:
 
-**[github.com/Ekrizdis367/Cooking](https://github.com/Ekrizdis367/Cooking)** — a free-to-use vault of recipes spanning dinners, breakfasts, baking, sauces, snacks, and drinks. Every note already uses Pantry's canonical frontmatter (`type: recipe`, `category`, nutrition, times, ...) and the `#Category` / `#IgnoreIngredient` ingredient tags, so any recipe drops straight into your vault with zero conversion.
+**[github.com/Ekrizdis367/Cooking](https://github.com/Ekrizdis367/Cooking)** — a free-to-use vault of recipes spanning dinners, breakfasts, baking, sauces, snacks, and drinks. Every note already uses Mandoline's canonical frontmatter (`type: recipe`, `category`, nutrition, times, ...) and the `#Category` / `#IgnoreIngredient` ingredient tags, so any recipe drops straight into your vault with zero conversion.
 
 Copy individual notes (or the whole thing) into one of your configured **Recipe folders** and they'll show up in the recipe view and grocery list immediately. PRs adding your own recipes are welcome over there, too — the more we share, the bigger the library gets.
 
@@ -182,7 +182,7 @@ Copy individual notes (or the whole thing) into one of your configured **Recipe 
 | Command | Description |
 | --- | --- |
 | Open grocery list | Reveal the grocery list in the right sidebar. |
-| Open inventory | Reveal the pantry inventory view. |
+| Open inventory | Reveal the Mandoline inventory view. |
 | Refresh grocery list from recipes | Re-scan selected recipes. Runs automatically on file changes. |
 | Add one-off grocery item | Open the modal to add a one-off. |
 | Reset grocery list checks | Uncheck everything without removing items. |
@@ -196,10 +196,10 @@ Copy individual notes (or the whole thing) into one of your configured **Recipe 
 | Suggest a meal | Open a modal with N recipes you haven't cooked recently. Filter by favorites, hide allergens. |
 | Show cooking stats | Open the leaderboard ranking every recipe by `cookedCount`. |
 | Export grocery list | Open a modal to copy the current list or append it to a note (plain, checklist, or grouped). |
-| Import recipe from URL | Fetch a recipe page and create a normalized Pantry recipe note in your vault. |
-| Import recipe from text | Parse pasted recipe text into a normalized Pantry recipe note — fully offline. |
+| Import recipe from URL | Fetch a recipe page and create a normalized Mandoline recipe note in your vault. |
+| Import recipe from text | Parse pasted recipe text into a normalized Mandoline recipe note — fully offline. |
 
-All commands appear in the command palette under the **Pantry:** prefix.
+All commands appear in the command palette under the **Mandoline:** prefix.
 
 ## Meal recommender, leaderboard, and export
 
@@ -209,7 +209,7 @@ All commands appear in the command palette under the **Pantry:** prefix.
 
 ## Meal planner
 
-Instead of (or in addition to) flagging individual recipes with the selection property, you can plan a week of meals and let Pantry build the grocery list from the linked recipes.
+Instead of (or in addition to) flagging individual recipes with the selection property, you can plan a week of meals and let Mandoline build the grocery list from the linked recipes.
 
 - Open the planner with the **calendar** ribbon icon or the **Open meal planner** command. It shows a grid of days with the meal slots you enable under **Settings → Meal planning → Planner meal slots** (breakfast, lunch, dinner, and snacks — pick **Dinner** only for a dinners-only plan, or all four for full weekly meal planning). Add Saturday/Sunday via **Include weekend days** (off by default, so the planner covers Monday–Friday). The current day's card is highlighted, and each slot has an "Add a recipe" / "Add another" button.
 - The grid is backed by a plain-Markdown note at the path you set in **Settings → Meal planning → Meal plan note**. The planner creates it if needed and reads/writes it as standard Markdown, so it stays editable by hand and syncs like any other note.
@@ -231,11 +231,11 @@ The note format is just day headings with linked list items — the same shape y
 - **Dinner**: [[Korean Spicy Chicken Rice Noodle Bake]]
 ```
 
-Already keep your own master meal-plan note full of recipe links? Run **Import meal plan into shopping list** with that note active (or pick it from the modal) to pull every linked recipe straight onto the grocery list — no per-recipe tagging required. Pantry resolves each wikilink to a recipe in your configured **Recipe folders**; links that don't resolve are skipped and reported.
+Already keep your own master meal-plan note full of recipe links? Run **Import meal plan into shopping list** with that note active (or pick it from the modal) to pull every linked recipe straight onto the grocery list — no per-recipe tagging required. Mandoline resolves each wikilink to a recipe in your configured **Recipe folders**; links that don't resolve are skipped and reported.
 
 ### Auto-fill from status
 
-Pantry can fill **empty** planner slots from your recipe library without touching slots you've already picked manually.
+Mandoline can fill **empty** planner slots from your recipe library without touching slots you've already picked manually.
 
 - Press **Auto-fill empty slots** in the planner header, or run **Auto-fill empty meal planner slots** from the command palette.
 - Only blank cells are filled — existing picks stay as-is. Start from an empty grid to populate the whole week in one go.
@@ -271,7 +271,7 @@ kidsApproved: true
 
 ## Allergens
 
-Add a comma-separated list of allergens you care about in **Settings → Recipe library → My allergens** (e.g. `nuts, dairy`). Pantry compares them, case-insensitively, against each recipe's `allergens` frontmatter:
+Add a comma-separated list of allergens you care about in **Settings → Recipe library → My allergens** (e.g. `nuts, dairy`). Mandoline compares them, case-insensitively, against each recipe's `allergens` frontmatter:
 
 - The recipe view shows a red **Allergen warning** banner above the ingredients.
 - The grocery list shows a triangle warning icon next to the recipe link, with a tooltip listing the matching allergens.
@@ -326,7 +326,7 @@ The order in which categories appear in the view is configurable via **Category 
 
 The plugin runs entirely offline and **does not access** your system clipboard. Export opens a modal with the generated text so you can copy it yourself or append it to a note.
 
-**Import recipe from URL** makes a single outbound HTTP request to the address you provide so Pantry can read structured recipe data from that page. No other network calls are made, and nothing is sent to third-party services beyond the site you paste. **Import recipe from text** makes no network requests at all — parsing happens entirely on-device.
+**Import recipe from URL** makes a single outbound HTTP request to the address you provide so Mandoline can read structured recipe data from that page. No other network calls are made, and nothing is sent to third-party services beyond the site you paste. **Import recipe from text** makes no network requests at all — parsing happens entirely on-device.
 
 Recipe discovery walks only the folders you configure in **Recipe folders** (or the vault root when that list is empty) — it does not call `vault.getMarkdownFiles()` or enumerate unrelated files. The plugin writes to its own data file and only modifies recipe frontmatter when you explicitly clear the list, use the toggle command, change the multiplier, favorite star, or kids-approved buttons in the recipe view, or use similar explicit actions.
 
@@ -340,9 +340,9 @@ npm run lint     # run eslint
 npm test         # run unit tests (Node's built-in runner)
 ```
 
-To test locally, this folder must live at `<Vault>/.obsidian/plugins/pantry/` (matching the `id` in `manifest.json`). After building, reload Obsidian and enable **Pantry** under **Settings → Community plugins**.
+To test locally, this folder must live at `<Vault>/.obsidian/plugins/mandoline/` (matching the `id` in `manifest.json`). After building, reload Obsidian and enable **Mandoline** under **Settings → Community plugins**.
 
-Alternatively, point `npm run dev` at a test vault and it will copy each successful build into `<Vault>/.obsidian/plugins/pantry-dev/` (a separate id, so it can sit alongside a normal Pantry install). Set the vault path in the `PANTRY_DEV_VAULT` environment variable, or put it on the first line of a `.dev-vault` file in the repo root (gitignored). With neither set, auto-deploy is skipped. `npm run deploy` runs the same copy once.
+Alternatively, point `npm run dev` at a test vault and it will copy each successful build into `<Vault>/.obsidian/plugins/mandoline-dev/` (a separate id, so it can sit alongside a normal Mandoline install). Set the vault path in the `MANDOLINE_DEV_VAULT` environment variable, or put it on the first line of a `.dev-vault` file in the repo root (gitignored). With neither set, auto-deploy is skipped. `npm run deploy` runs the same copy once.
 
 ## Release
 

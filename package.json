@@ -1,7 +1,7 @@
 {
-	"name": "pantry",
+	"name": "mandoline",
 	"version": "1.4.4",
-	"description": "Plan meals, generate grocery lists, and view recipe notes as interactive cards.",
+	"description": "Manage recipes, plan meals, track inventory, and create grocery lists for Obsidian.",
 	"main": "main.js",
 	"type": "module",
 	"scripts": {
